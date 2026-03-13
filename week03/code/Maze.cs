@@ -25,14 +25,26 @@ public class Maze
         _mazeMap = mazeMap;
     }
 
-    // TODO Problem 4 - ADD YOUR CODE HERE
+    private static readonly InvalidOperationException CannotMoveException = new("Can't go that way!");
+
+    private bool[] GetMovesForCurrentPosition()
+    {
+        return _mazeMap[(_currX, _currY)];
+    }
+
     /// <summary>
     /// Check to see if you can move left.  If you can, then move.  If you
     /// can't move, throw an InvalidOperationException with the message "Can't go that way!".
     /// </summary>
     public void MoveLeft()
     {
-        // FILL IN CODE
+        var validMoves = GetMovesForCurrentPosition();
+        if (!validMoves[0])
+        {
+            throw CannotMoveException;
+        }
+
+        _currX -= 1;
     }
 
     /// <summary>
@@ -41,7 +53,13 @@ public class Maze
     /// </summary>
     public void MoveRight()
     {
-        // FILL IN CODE
+        var validMoves = GetMovesForCurrentPosition();
+        if (!validMoves[1])
+        {
+            throw CannotMoveException;
+        }
+
+        _currX += 1;
     }
 
     /// <summary>
@@ -50,7 +68,13 @@ public class Maze
     /// </summary>
     public void MoveUp()
     {
-        // FILL IN CODE
+        var validMoves = GetMovesForCurrentPosition();
+        if (!validMoves[2])
+        {
+            throw CannotMoveException;
+        }
+
+        _currY -= 1;
     }
 
     /// <summary>
@@ -59,7 +83,13 @@ public class Maze
     /// </summary>
     public void MoveDown()
     {
-        // FILL IN CODE
+        var validMoves = GetMovesForCurrentPosition();
+        if (!validMoves[3])
+        {
+            throw CannotMoveException;
+        }
+
+        _currY += 1;
     }
 
     public string GetStatus()

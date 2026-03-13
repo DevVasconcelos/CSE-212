@@ -13,7 +13,9 @@ public class PersonQueue
     /// <param name="person">The person to add</param>
     public void Enqueue(Person person)
     {
-        _queue.Insert(0, person);
+        // Fix: use Add to append to the back of the list, preserving FIFO order.
+        // Bug was: _queue.Insert(0, person) which inserted at the front, acting as a stack (LIFO).
+        _queue.Add(person);
     }
 
     public Person Dequeue()

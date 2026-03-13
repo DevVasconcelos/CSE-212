@@ -40,7 +40,17 @@ public class TakingTurnsQueue
         else
         {
             Person person = _people.Dequeue();
-            if (person.Turns > 1)
+
+            // Fix: people with infinite turns (Turns <= 0) must be re-enqueued
+            // without modifying their Turns value.
+            // Bug was: only the branch for Turns > 1 re-enqueued, so infinite-turn
+            // people were permanently removed from the queue after their first turn.
+            if (person.Turns <= 0)
+            {
+                // Infinite turns: re-enqueue without changing the Turns value.
+                _people.Enqueue(person);
+            }
+            else if (person.Turns > 1)
             {
                 person.Turns -= 1;
                 _people.Enqueue(person);
